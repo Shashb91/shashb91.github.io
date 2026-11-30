@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projets | Shashankan Balassoupramaniane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="bandeau"><div class="conteneur"><a href="index.html">BALASSOUPRAMANIANE Shashankan</a></div></header>
+
+<nav class="menu"><div class="conteneur"><a href="index.html">Accueil</a><a href="projets.html" class="actif" aria-current="page">Projets</a><a href="formation.html">Formation</a><a href="experiences.html">Expériences</a><a href="contact.html">Contact</a></div></nav>
+
+<main class="conteneur">
+
+  <!-- ================================================================
+       Pour ajouter un projet : copie le bloc d'exemple commenté à la fin du
+       tableau PROJETS ci-dessous, colle-le à la suite des autres (virgule
+       entre chaque bloc) et change les valeurs. "id" sert aux liens
+       (projets.html#mon-id). Laisse "github" vide ("") sans dépôt.
+       ================================================================ -->
+  <section id="projets">
+    <h1 class="titre-page">Projets</h1>
+    <div class="liste" id="liste-projets"></div>
+  </section>
+
+<script>
+    const PROJETS = [
+      {
+        id: "sirona",
+        titre: "Sirona — Lunar Landing Site Navigator",
+        contexte: "NASA Space Apps Challenge 2026 | Milan | équipe de 4",
+        periode: "Novembre 2026, poursuivi depuis",
+        resume: "Application web d'une Lune 3D pour explorer la surface, comparer des sites d'alunissage et planifier des trajets de rover, à partir de données NASA et USGS. Projet poursuivi après le concours, sans échéance.",
+        chiffres: [["4", "modes"], ["74", "missions spatiales"], ["49", "unités géologiques"], ["v1.2", "version en cours"]],
+        points: [
+          "<strong>Visualisation :</strong> couches activables (missions, lieux remarquables, géologie, altitude, pente, eau, rugosité, température à une date) et carte personnelle importable.",
+          "<strong>Point personnalisé :</strong> jusqu'à 4 points et une date ; Soleil et Terre heure par heure sur 1 à 366 jours (ensoleillement, nuit la plus longue, liaison avec la Terre, puissance solaire), avec ombrage par le relief.",
+          "<strong>Recherche paramétrique :</strong> combinaison de critères (ensoleillement, température, nuits, liaison Terre, eau, pente, altitude, géologie) ; les meilleures zones s'illuminent sur la Lune, comparaison de deux zones, export CSV.",
+          "<strong>Sirona Maps :</strong> itinéraire de rover entre A et B qui évite les pentes supérieures à la limite choisie (algorithme A* sur une carte de pentes).",
+          "<strong>Mon rôle :</strong> le site web (globe Three.js, shader par couches, quatre modes) et la collecte des jeux de données. Le reste de l'équipe : dessin de l'interface, et « cerveau » Python (Soleil, Terre et températures via SPICE, A*, recherche).",
+          "<strong>Technique :</strong> JavaScript sans étape de build, Three.js et geotiff.js, serveur Python FastAPI, lanceur en un clic qui installe l'environnement et télécharge les données (LOLA, LROC, SPICE, carte géologique USGS).",
+          "<strong>Suite (v1.3) :</strong> tuiles quadtree pour une Lune plus détaillée et application Electron autonome, sans serveur."
+        ],
+        tags: ["JavaScript", "Three.js", "Python", "FastAPI", "SPICE", "A*"],
+        github: "https://github.com/Shashb91/Space-Apps-Sirona",
+        statut: ""
+      },
+      {
+        id: "audit-code-embarque",
+        titre: "Audit d'un code embarqué",
+        contexte: "Mission KSI Centrale Marseille | deux études consécutives",
+        periode: "Juin – décembre 2026",
+        resume: "Audit puis refactorisation du firmware C d'un capteur industriel à ultrasons (dsPIC33CK, XC16, MPLAB X) : savoir si un tiers peut le maintenir, puis le refondre sans changer son comportement. Client non nommé (accord de confidentialité).",
+        chiffres: [["5 898 à 89", "lignes dans <code>main.c</code>"], ["656 à 3", "complexité de <code>main</code>"], ["~600", "tests unitaires"], ["39", "anomalies répertoriées"]],
+        points: [
+          "<strong>Audit (juin – juillet) :</strong> cartographie des 28 modules (environ 5 700 lignes) avec UML et Doxygen, mesures lizard et cppcheck, seuils MISRA C. Risque principal : un <code>main()</code> de 4 707 lignes, de complexité 656, et une centaine de variables globales <code>extern</code>.",
+          "<strong>Verdict :</strong> le code se comporte comme spécifié, mais environ 75 % seulement est lisible et un tiers ne pourrait pas le reprendre sans ses auteurs. Plan de remédiation de 14 actions priorisées.",
+          "<strong>Architecture cible :</strong> 4 couches aux appels descendants, interfaces C et contrats de 11 modules, diagrammes de séquence, migration en 5 vagues.",
+          "<strong>Refactorisation (septembre – décembre), menée seul et sans l'appareil :</strong> état de l'appareil regroupé dans une structure à disposition mémoire figée (184 assertions à la compilation) pour conserver la table de registres Modbus ; <code>main</code> découpé en 4 orchestrateurs.",
+          "<strong>Communications et pilotes :</strong> décodeur Modbus RTU en machine à états (complexité de 23 à 5), attentes bornées sur I2C, SPI et ADC, deux dépassements de tampon corrigés, auto-tests IEC 60730 classe B.",
+          "<strong>Calibration :</strong> 33 tables multi-fréquences en EEPROM protégées par CRC ; une modification de câblage nécessaire détectée sur le schéma de la carte.",
+          "<strong>Validation sans matériel :</strong> simulateur différentiel du dsPIC (code d'origine contre code refactorisé, traces comparées ligne à ligne), AddressSanitizer et UBSan, injection de pannes. 25 anomalies sur 39 corrigées ; Flash à 47 % et RAM à 50 %."
+        ],
+        tags: ["C embarqué", "dsPIC33", "XC16", "MPLAB X", "Modbus RTU / TCP", "Machines à états", "UML", "lizard", "cppcheck", "ASan", "UBSan"],
+        github: "",
+        statut: "Phase de tests en cours (décembre 2026)"
+      },
+      {
+        id: "propagation-ondes",
+        titre: "Propagation d'ondes dans un milieu modulé",
+        contexte: "Stage assistant ingénieur | LMA, Marseille",
+        periode: "Juin – juillet 2026",
+        resume: "Résolution numérique de la propagation d'ondes acoustiques dans des milieux modulés en temps et stratifiés en espace.",
+        chiffres: [["2", "schémas numériques"], ["1D / 2D", "dimensions traitées"]],
+        points: [
+          "Implémentation et validation des schémas <strong>Lax-Wendroff</strong> et <strong>ADER4</strong> (1D et 2D) par comparaison à des solutions analytiques, avec analyse d'erreur en norme L¹.",
+          "Mise en évidence d'une <strong>amplification paramétrique directionnelle</strong> dans un milieu stratifié modulé en temps (théorie de Floquet-Bloch, bandes interdites temporelles).",
+          "Comparaison entre un modèle microstructuré et son homogénéisé anisotrope équivalent.",
+          "Code Python modulaire et documenté, publié sur GitHub."
+        ],
+        tags: ["Python", "Lax-Wendroff", "ADER4", "Floquet-Bloch", "GitHub"],
+        github: "https://github.com/Shashb91/Modulation-temporelle",
+        statut: ""
+      },
+      {
+        id: "actinspace",
+        titre: "Hackathon ActInSpace",
+        contexte: "Concours | Toulon",
+        periode: "30 – 31 janvier 2026",
+        resume: "Conception en 24 h d'une solution à un problème du spatial : « miniaturization and plug & play architectures for adaptive space infrastructures ».",
+        chiffres: [["2e", "place"], ["24 h", "pour concevoir la solution"]],
+        points: [
+          "Hackathon organisé par le <strong>CNES</strong>, <strong>Thales Alenia Space</strong>, <strong>Airbus Defence &amp; Space</strong> et l'<strong>ESA</strong>.",
+          "Conception de la solution sous SolidWorks."
+        ],
+        tags: ["SolidWorks", "Conception"],
+        github: "",
+        statut: ""
+      },
+      {
+        id: "arrosage",
+        titre: "Arrosage automatique en terre agricole",
+        contexte: "Mission KSI Centrale Marseille | binôme",
+        periode: "",
+        resume: "Serre connectée (applicable à un petit champ) qui surveille les cultures et arrose selon les besoins réels de la plante, grâce à un réseau LoRa de modules à base d'ESP32. Client non nommé (accord de confidentialité).",
+        chiffres: [["3", "types de modules"], ["5", "capteurs par module de collecte"], ["300 m +", "réception LoRa mesurée"], ["23–27 j", "autonomie estimée sur piles"]],
+        points: [
+          "<strong>Collecte :</strong> ESP32 et LoRa SX1276 avec thermomètre et hygromètre (SHT31), luxmètre (BH1750), baromètre (BMP280), anémomètre (FS3000-1005) et pH-mètre du sol. Cycle de 120 s de veille profonde puis 5 s d'émission, sur deux piles 9 V et un convertisseur abaisseur.",
+          "<strong>Décision :</strong> ESP32 relié en USB à un PC, avec horloge temps réel externe. Calcule la réserve facilement utilisable (RFU) et l'évapotranspiration réelle, les compare aux seuils de la plante (exemple : la tomate) et envoie les ordres.",
+          "<strong>Actionneur :</strong> électrovanne 12 V normalement fermée, commandée par MOSFET, et débitmètre.",
+          "<strong>Protocole :</strong> messages texte à champs séparés (adresse, nature, valeur, horodatage). Un nouveau module sur la même fréquence est intégré sans reconfiguration.",
+          "<strong>Logique d'irrigation :</strong> hystérésis pour éviter le blocage près des seuils ; RFU initialisée sol saturé puis affinée au fil des cycles ; modèles validés par simulation des mesures.",
+          "<strong>Interface :</strong> application Windows en C++, écrite par l'autre membre du binôme : graphiques en temps réel, choix de la plante, alertes hors seuils.",
+          "<strong>Limites relevées :</strong> fuite d'environ 10 cl en 5 min aux raccords, à régler avec des raccords industriels. Pistes : batteries LiPo USB-C, panneaux solaires."
+        ],
+        tags: ["ESP32", "LoRa", "Systèmes embarqués", "Électrovannes", "Agronomie", "UML"],
+        github: "",
+        statut: "Prototype fonctionnel"
+      },
+      {
+        id: "courbes-dispersion",
+        titre: "Courbes de dispersion d'un milieu hexagonal",
+        contexte: "Alternance recherche | LMA, Marseille",
+        periode: "Décembre 2024 – décembre 2025",
+        resume: "Méthode des éléments finis appliquée à des panneaux en nid d'abeille, qui forment la structure porteuse des satellites : lors de la séparation de la coiffe et des propulseurs d'Ariane, des ondes de choc (cisaillement, compression) s'y propagent. Objectif : comparer un cœur hexagonal régulier et un cœur perturbé.",
+        chiffres: [["12 mois", "d'alternance"], ["17,6 %", "densité des matrices (creuses)"], ["432 000 à 76 023", "opérations d'un produit 60 × 60"], ["2", "cœurs comparés"]],
+        points: [
+          "<strong>Modèle :</strong> le cœur hexagonal est un réseau de poutres d'Euler-Bernoulli. Équations de flexion et de compression, formulation faible, éléments finis avec polynômes d'Hermite (flexion) et de Lagrange (compression). Matrices élémentaires de masse et de raideur calculées en Python.",
+          "<strong>Milieu périodique :</strong> transformée de Bloch pour se ramener à une cellule et à un problème aux valeurs propres. Cas 1D validé contre les relations de dispersion théoriques ; cas 2D avec la première zone de Brillouin hexagonale, qui évite le repliement.",
+          "<strong>Code :</strong> d'abord en Python, puis en MATLAB (juillet – août 2025) à partir du code de mon tuteur. Matrices creuses, rotation des bases locales vers une base globale à l'assemblage, structure de données unique pour passer de 10 arguments à un seul. Dépôt de 39 fonctions.",
+          "<strong>Suivi des modes :</strong> critère d'assurance modale (MAC) pour relier les modes d'un vecteur d'onde au suivant.",
+          "<strong>Résultat :</strong> un cœur dont les nœuds sont décalés selon une loi normale présente des <strong>bandes interdites</strong> (band gaps) à basse fréquence, absentes du cœur régulier comparé sur la même période (par repliement). Le cœur randomisé filtre mieux les vibrations.",
+          "<strong>Limites relevées :</strong> suivi de modes approximatif et quelques points décalés non expliqués sur les surfaces 2D ; approximation polynomiale valable en basse fréquence ; zone de Brillouin approchée par son rectangle englobant."
+        ],
+        tags: ["MATLAB", "Python", "Éléments finis", "Bloch-Floquet", "Zone de Brillouin", "MAC", "Matrices creuses"],
+        github: "https://github.com/Shashb91/Hexagonal-MEF",
+        statut: ""
+      },
+      {
+        id: "fusex",
+        titre: "FusEx — fusée expérimentale",
+        contexte: "Associatif | Marseille",
+        periode: "Septembre 2024 – mai 2026 (20 mois)",
+        resume: "Fusée expérimentale conçue pour le concours C'Space organisé par le CNES et Planète Sciences. Responsable du pôle micro-électronique la première année, puis chef de projet la deuxième année.",
+        logo: "logos/astrolab.png",
+        chiffres: [["20 mois", "de projet"], ["2025", "Prix Coup de Cœur"]],
+        points: [
+          "Modélisation (SolidWorks) et impression 3D des étages de la fusée.",
+          "Câblage et soudure des composants électroniques.",
+          "<strong>Chef de projet (2e année) :</strong> gestion de projet, communication, démarches avec l\'administration, recherche de sponsors, respect du calendrier, gestion de l\'équipe et des tâches.",
+          "<strong>Prix Coup de Cœur 2025</strong> du concours C'Space.",
+          "Vice-président de l'association Astrolab (2024 – 2026) : observations du ciel et vulgarisation en astrophysique et en aérospatial auprès de collégiens et de lycéens."
+        ],
+        tags: ["Arduino", "SolidWorks", "C", "KiCAD", "Python", "LaTeX"],
+        github: "",
+        statut: "Dépôt GitHub à venir"
+      }
+
+      /* Exemple à copier pour un nouveau projet :
+      ,{
+        id: "mon-projet",
+        titre: "Nom du projet",
+        contexte: "Type de projet | Lieu",
+        periode: "Mois année",
+        resume: "Une phrase qui résume le projet.",
+        chiffres: [["12", "ce que mesure le chiffre"]],
+        points: ["Premier point concret.", "Deuxième point concret."],
+        tags: ["Outil 1", "Outil 2"],
+        github: "",
+        statut: "En cours"
+      }
+      */
+    ];
+
+    const liste = document.getElementById("liste-projets");
+    const ICO_GH = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>';
+    PROJETS.forEach(p => {
+      const carte = document.createElement("article");
+      carte.className = "carte";
+      carte.id = p.id;
+      carte.innerHTML = `
+        ${p.logo ? `<img class="logo-projet" src="${p.logo}" alt="">` : ""}
+        <h3>${p.titre}</h3>
+        <p class="contexte">${p.contexte}${p.periode ? " | " + p.periode : ""}</p>
+        <p class="resume">${p.resume}</p>
+        ${p.chiffres && p.chiffres.length ? '<div class="chiffres-c">' + p.chiffres.map(c => "<div><b>" + c[0] + "</b><span>" + c[1] + "</span></div>").join("") + "</div>" : ""}
+        ${p.points.length ? "<ul>" + p.points.map(x => "<li>" + x + "</li>").join("") + "</ul>" : ""}
+        ${p.github ? `<a class="lien-github" href="${p.github}">${ICO_GH}Voir le code sur GitHub</a>` : ""}
+        ${p.statut ? `<span class="statut">${p.statut}</span>` : ""}
+        <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+      `;
+      liste.appendChild(carte);
+    });
+    // Ouvre directement le projet visé par un lien du type projets.html#sirona
+    if (location.hash) { const c = document.getElementById(location.hash.slice(1)); if (c) c.scrollIntoView(); }
+</script>
+
+</main>
+
+<footer>
+  <div class="conteneur">Shashankan Balassoupramaniane | Portfolio</div>
+</footer>
+
+</body>
+</html>

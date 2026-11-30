@@ -3,120 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shashankan Balassoupramaniane — Portfolio</title>
+<title>Portfolio | Shashankan Balassoupramaniane</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bleu: #0C11AE;
-    --regle: #050583;
-    --texte: #1d1d2b;
-    --gris: #5b5e6e;
-    --fond: #ffffff;
-    --fond-doux: #f4f5fb;
-    --police-titre: "Source Serif 4", Georgia, "Times New Roman", serif;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
-    color: var(--texte);
-    background: var(--fond);
-    line-height: 1.55;
-  }
-  a { color: var(--bleu); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .conteneur { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
-
-  /* En-tête */
-  .hero { padding: 64px 0 40px; text-align: center; }
-  .hero h1 { font-family: var(--police-titre); color: var(--bleu); font-size: clamp(1.35rem, 6.2vw, 2.6rem); overflow-wrap: anywhere; margin: 0 0 8px; letter-spacing: .5px; }
-  .hero .titre { font-family: var(--police-titre); color: var(--bleu); font-weight: bold; margin: 0 0 14px; font-size: 1.05rem; }
-  .hero .phrase { font-size: 1.25rem; font-weight: bold; color: var(--texte); margin: 0 0 18px; }
-  .hero .liens { margin: 0; }
-  .ico { width: 1em; height: 1em; vertical-align: -.12em; margin-right: 5px; fill: currentColor; color: var(--gris); }
-  .carte .lien-github .ico { color: var(--bleu); }
-  .sep { margin: 0 10px; color: var(--gris); }
-
-  nav.menu { background: var(--bleu); position: sticky; top: 0; z-index: 10; }
-  nav.menu .conteneur { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; padding: 12px 24px; }
-  nav.menu a { color: #fff; font-size: .95rem; text-decoration: none; }
-  nav.menu a:hover { text-decoration: underline; }
-
-  section { padding: 48px 0 16px; }
-  section h2 {
-    font-family: var(--police-titre);
-    color: var(--bleu);
-    font-size: 1.5rem;
-    margin: 0 0 22px;
-    padding-bottom: 6px;
-    border-bottom: 2px solid var(--regle);
-  }
-
-  em, i, cite, address { font-style: normal; }
-
-  /* Projets */
-  .grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
-  @media (max-width: 760px) { .grille { grid-template-columns: 1fr; } }
-  .carte {
-    border: 1px solid #dfe2f2;
-    border-top: 4px solid var(--bleu);
-    padding: 18px 20px;
-    background: var(--fond);
-    display: flex;
-    flex-direction: column;
-  }
-  .carte h3 { margin: 0 0 4px; color: var(--texte); font-size: 1.1rem; }
-  .carte .contexte { color: var(--gris); font-size: .9rem; margin: 0 0 8px; }
-  .carte .resume { margin: 0 0 10px; }
-  .carte ul { margin: 0 0 14px; padding-left: 18px; font-size: .92rem; }
-  .carte li { margin-bottom: 5px; }
-  .carte .tags { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; }
-  .tag {
-    background: var(--fond-doux);
-    color: var(--regle);
-    border: 1px solid #d5d9ef;
-    padding: 2px 10px;
-    font-size: .8rem;
-  }
-  .carte .statut { display: inline-block; color: var(--gris); font-size: .85rem; margin-top: 8px; }
-  .carte .lien-github { font-size: .9rem; margin: 0 0 12px; font-weight: bold; }
-
-  /* Parcours, expériences */
-  .ligne {
-    display: grid;
-    grid-template-columns: 110px 1fr;
-    gap: 18px;
-    padding: 14px 0;
-    border-bottom: 1px solid #e6e8f3;
-    align-items: center;
-  }
-  .ligne:last-child { border-bottom: none; }
-  .logo {
-    width: 110px; height: 70px;
-    display: flex; align-items: center; justify-content: center;
-    background: #fff;
-    border: 1px solid #e6e8f3;
-    padding: 6px;
-  }
-  .logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
-  .logo span { font-size: .75rem; color: var(--gris); text-align: center; }
-  .ligne h3 { margin: 0; font-size: 1.02rem; color: var(--texte); }
-  .ligne .sous { color: var(--gris); font-size: .92rem; margin: 2px 0 0; }
-  .ligne ul { margin: 8px 0 0; padding-left: 18px; font-size: .92rem; }
-  .ligne li { margin-bottom: 4px; }
-  .ligne .date { color: var(--bleu); font-weight: bold; font-size: .9rem; margin: 2px 0 0; }
-
-  footer { text-align: center; color: var(--gris); font-size: .85rem; padding: 40px 0 30px; border-top: 1px solid #e6e8f3; margin-top: 40px; }
-
-  /* Cartes : stats */
-  .chiffres-c { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; margin: 0 0 14px; }
-  .chiffres-c div { background: var(--fond-doux); border-left: 3px solid var(--bleu); padding: 6px 10px; }
-  .chiffres-c b { display: block; font-family: var(--police-titre); color: var(--bleu); font-size: 1.05rem; line-height: 1.25; }
-  .chiffres-c span { display: block; font-size: .75rem; color: var(--gris); line-height: 1.25; }
-  .carte code { background: var(--fond-doux); padding: 1px 4px; font-size: .86em; }
-</style>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
@@ -125,295 +16,104 @@
     <h1>BALASSOUPRAMANIANE Shashankan</h1>
     <p class="titre">Ingénieur Centralien spécialisé en génie spatial</p>
     <p class="phrase">Stage de fin d'études de 6 mois, à partir de mars 2028</p>
-    <p class="liens">
-      <a href="mailto:shashankan.bala@icloud.com">shashankan.bala@icloud.com</a><span class="sep">|</span>
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><a href="https://www.linkedin.com/in/shashankan-balassoupramaniane-46553b30b/">shashankanb</a><span class="sep">|</span>
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><a href="https://github.com/Shashb91">Shashb</a>
-    </p>
+    <p class="liens"><a href="mailto:shashankan.bala@icloud.com">shashankan.bala@icloud.com</a><span class="sep">|</span><a href="tel:33769502594">+33 7 69 50 25 94</a><span class="sep">|</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><a href="https://www.linkedin.com/in/shashankan-balassoupramaniane-46553b30b/">shashankanb</a><span class="sep">|</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><a href="https://github.com/Shashb91">Shashb</a></p>
   </div>
 </header>
 
-<nav class="menu">
-  <div class="conteneur">
-    <a href="#projets">Projets</a>
-    <a href="#parcours">Formation</a>
-    <a href="#experiences">Expériences</a>
-    <a href="#contact">Contact</a>
-  </div>
-</nav>
+<nav class="menu"><div class="conteneur"><a href="index.html" class="actif" aria-current="page">Accueil</a><a href="projets.html">Projets</a><a href="formation.html">Formation</a><a href="experiences.html">Expériences</a><a href="contact.html">Contact</a></div></nav>
 
 <main class="conteneur">
 
-  <!-- ================================================================
-       PROJETS : pour ajouter un projet, copie un bloc { ... }, colle-le
-       à la suite des autres (virgule entre chaque bloc) et change les valeurs.
-       Laisse "github" vide ("") si le projet n'a pas de dépôt.
-       "statut" apparaît en bas de la carte (ex. "À venir", "En cours").
-       ================================================================ -->
-  <section id="projets">
-    <h2>Projets</h2>
-    <div class="grille" id="grille-projets"></div>
-  </section>
 
-  <script>
-    const PROJETS = [
-      {
-        titre: "Sirona — Lunar Landing Site Navigator",
-        contexte: "NASA Space Apps Challenge 2026 | Milan | équipe de 4",
-        periode: "Novembre 2026, poursuivi depuis",
-        resume: "Application web d'une Lune 3D pour explorer la surface, comparer des sites d'alunissage et planifier des trajets de rover, à partir de données NASA et USGS. Projet poursuivi après le concours, sans échéance.",
-        chiffres: [["4", "modes"], ["74", "missions spatiales"], ["49", "unités géologiques"], ["v1.2", "version en cours"]],
-        points: [
-          "<strong>Visualisation :</strong> couches activables (missions, lieux remarquables, géologie, altitude, pente, eau, rugosité, température à une date) et carte personnelle importable.",
-          "<strong>Point personnalisé :</strong> jusqu'à 4 points et une date ; Soleil et Terre heure par heure sur 1 à 366 jours (ensoleillement, nuit la plus longue, liaison avec la Terre, puissance solaire), avec ombrage par le relief.",
-          "<strong>Recherche paramétrique :</strong> combinaison de critères (ensoleillement, température, nuits, liaison Terre, eau, pente, altitude, géologie) ; les meilleures zones s'illuminent sur la Lune, comparaison de deux zones, export CSV.",
-          "<strong>Sirona Maps :</strong> itinéraire de rover entre A et B qui évite les pentes supérieures à la limite choisie (algorithme A* sur une carte de pentes).",
-          "<strong>Mon rôle :</strong> le site web (globe Three.js, shader par couches, quatre modes) et la collecte des jeux de données. Le reste de l'équipe : dessin de l'interface, et « cerveau » Python (Soleil, Terre et températures via SPICE, A*, recherche).",
-          "<strong>Technique :</strong> JavaScript sans étape de build, Three.js et geotiff.js, serveur Python FastAPI, lanceur en un clic qui installe l'environnement et télécharge les données (LOLA, LROC, SPICE, carte géologique USGS).",
-          "<strong>Suite (v1.3) :</strong> tuiles quadtree pour une Lune plus détaillée et application Electron autonome, sans serveur."
-        ],
-        tags: ["JavaScript", "Three.js", "Python", "FastAPI", "SPICE", "A*"],
-        github: "https://github.com/Shashb91/Space-Apps-Sirona",
-        statut: ""
-      },
-      {
-        titre: "Audit d'un code embarqué",
-        contexte: "Mission KSI Centrale Marseille | deux études consécutives",
-        periode: "Juin – décembre 2026",
-        resume: "Audit puis refactorisation du firmware C d'un capteur industriel à ultrasons (dsPIC33CK, XC16, MPLAB X) : savoir si un tiers peut le maintenir, puis le refondre sans changer son comportement. Client non nommé (accord de confidentialité).",
-        chiffres: [["5 898 à 89", "lignes dans <code>main.c</code>"], ["656 à 3", "complexité de <code>main</code>"], ["~600", "tests unitaires"], ["39", "anomalies répertoriées"]],
-        points: [
-          "<strong>Audit (juin – juillet) :</strong> cartographie des 28 modules (environ 5 700 lignes) avec UML et Doxygen, mesures lizard et cppcheck, seuils MISRA C. Risque principal : un <code>main()</code> de 4 707 lignes, de complexité 656, et une centaine de variables globales <code>extern</code>.",
-          "<strong>Verdict :</strong> le code se comporte comme spécifié, mais environ 75 % seulement est lisible et un tiers ne pourrait pas le reprendre sans ses auteurs. Plan de remédiation de 14 actions priorisées.",
-          "<strong>Architecture cible :</strong> 4 couches aux appels descendants, interfaces C et contrats de 11 modules, diagrammes de séquence, migration en 5 vagues.",
-          "<strong>Refactorisation (septembre – décembre), menée seul et sans l'appareil :</strong> état de l'appareil regroupé dans une structure à disposition mémoire figée (184 assertions à la compilation) pour conserver la table de registres Modbus ; <code>main</code> découpé en 4 orchestrateurs.",
-          "<strong>Communications et pilotes :</strong> décodeur Modbus RTU en machine à états (complexité de 23 à 5), attentes bornées sur I2C, SPI et ADC, deux dépassements de tampon corrigés, auto-tests IEC 60730 classe B.",
-          "<strong>Calibration :</strong> 33 tables multi-fréquences en EEPROM protégées par CRC ; une modification de câblage nécessaire détectée sur le schéma de la carte.",
-          "<strong>Validation sans matériel :</strong> simulateur différentiel du dsPIC (code d'origine contre code refactorisé, traces comparées ligne à ligne), AddressSanitizer et UBSan, injection de pannes. 25 anomalies sur 39 corrigées ; Flash à 47 % et RAM à 50 %."
-        ],
-        tags: ["C embarqué", "dsPIC33", "XC16", "MPLAB X", "Modbus RTU / TCP", "Machines à états", "UML", "lizard", "cppcheck", "ASan", "UBSan"],
-        github: "",
-        statut: "Phase de tests en cours (décembre 2026)"
-      },
-      {
-        titre: "Propagation d'ondes dans un milieu modulé",
-        contexte: "Stage assistant ingénieur | LMA, Marseille",
-        periode: "Juin – juillet 2026",
-        resume: "Résolution numérique de la propagation d'ondes acoustiques dans des milieux modulés en temps et stratifiés en espace.",
-        chiffres: [["2", "schémas numériques"], ["1D / 2D", "dimensions traitées"]],
-        points: [
-          "Implémentation et validation des schémas <strong>Lax-Wendroff</strong> et <strong>ADER4</strong> (1D et 2D) par comparaison à des solutions analytiques, avec analyse d'erreur en norme L¹.",
-          "Mise en évidence d'une <strong>amplification paramétrique directionnelle</strong> dans un milieu stratifié modulé en temps (théorie de Floquet-Bloch, bandes interdites temporelles).",
-          "Comparaison entre un modèle microstructuré et son homogénéisé anisotrope équivalent.",
-          "Code Python modulaire et documenté, publié sur GitHub."
-        ],
-        tags: ["Python", "Lax-Wendroff", "ADER4", "Floquet-Bloch", "GitHub"],
-        github: "https://github.com/Shashb91/Modulation-temporelle",
-        statut: ""
-      },
-      {
-        titre: "Hackathon ActInSpace",
-        contexte: "Concours | Toulon",
-        periode: "30 – 31 janvier 2026",
-        resume: "Conception en 24 h d'une solution à un problème du spatial : « miniaturization and plug & play architectures for adaptive space infrastructures ».",
-        chiffres: [["2e", "place"], ["24 h", "pour concevoir la solution"]],
-        points: [
-          "Hackathon organisé par le <strong>CNES</strong>, <strong>Thales Alenia Space</strong>, <strong>Airbus Defence &amp; Space</strong> et l'<strong>ESA</strong>.",
-          "Conception de la solution sous SolidWorks."
-        ],
-        tags: ["SolidWorks", "Conception"],
-        github: "",
-        statut: ""
-      },
-      {
-        titre: "Arrosage automatique en terre agricole",
-        contexte: "Mission KSI Centrale Marseille | binôme",
-        periode: "",
-        resume: "Serre connectée (applicable à un petit champ) qui surveille les cultures et arrose selon les besoins réels de la plante, grâce à un réseau LoRa de modules à base d'ESP32. Client non nommé (accord de confidentialité).",
-        chiffres: [["3", "types de modules"], ["5", "capteurs par module de collecte"], ["300 m +", "réception LoRa mesurée"], ["23–27 j", "autonomie estimée sur piles"]],
-        points: [
-          "<strong>Collecte :</strong> ESP32 et LoRa SX1276 avec thermomètre et hygromètre (SHT31), luxmètre (BH1750), baromètre (BMP280), anémomètre (FS3000-1005) et pH-mètre du sol. Cycle de 120 s de veille profonde puis 5 s d'émission, sur deux piles 9 V et un convertisseur abaisseur.",
-          "<strong>Décision :</strong> ESP32 relié en USB à un PC, avec horloge temps réel externe. Calcule la réserve facilement utilisable (RFU) et l'évapotranspiration réelle, les compare aux seuils de la plante (exemple : la tomate) et envoie les ordres.",
-          "<strong>Actionneur :</strong> électrovanne 12 V normalement fermée, commandée par MOSFET, et débitmètre.",
-          "<strong>Protocole :</strong> messages texte à champs séparés (adresse, nature, valeur, horodatage). Un nouveau module sur la même fréquence est intégré sans reconfiguration.",
-          "<strong>Logique d'irrigation :</strong> hystérésis pour éviter le blocage près des seuils ; RFU initialisée sol saturé puis affinée au fil des cycles ; modèles validés par simulation des mesures.",
-          "<strong>Interface :</strong> application Windows en C++, écrite par l'autre membre du binôme : graphiques en temps réel, choix de la plante, alertes hors seuils.",
-          "<strong>Limites relevées :</strong> fuite d'environ 10 cl en 5 min aux raccords, à régler avec des raccords industriels. Pistes : batteries LiPo USB-C, panneaux solaires."
-        ],
-        tags: ["ESP32", "LoRa", "Systèmes embarqués", "Électrovannes", "Agronomie", "UML"],
-        github: "",
-        statut: "Prototype fonctionnel"
-      },
-      {
-        titre: "Projet C++",
-        contexte: "Électif C++ | Centrale Méditerranée",
-        periode: "2025 – 2026",
-        resume: "Projet réalisé dans le cadre de l'électif de programmation orientée objet en C++.",
-        chiffres: [],
-        points: [],
-        tags: ["C++"],
-        github: "https://github.com/Shashb91/Projet-CPP",
-        statut: ""
-      },
-      {
-        titre: "Courbes de dispersion d'un milieu hexagonal",
-        contexte: "Alternance recherche | LMA, Marseille",
-        periode: "Décembre 2024 – décembre 2025",
-        resume: "Méthode des éléments finis appliquée à des panneaux en nid d'abeille, qui forment la structure porteuse des satellites : lors de la séparation de la coiffe et des propulseurs d'Ariane, des ondes de choc (cisaillement, compression) s'y propagent. Objectif : comparer un cœur hexagonal régulier et un cœur perturbé.",
-        chiffres: [["12 mois", "d'alternance"], ["17,6 %", "densité des matrices (creuses)"], ["432 000 à 76 023", "opérations d'un produit 60 × 60"], ["2", "cœurs comparés"]],
-        points: [
-          "<strong>Modèle :</strong> le cœur hexagonal est un réseau de poutres d'Euler-Bernoulli. Équations de flexion et de compression, formulation faible, éléments finis avec polynômes d'Hermite (flexion) et de Lagrange (compression). Matrices élémentaires de masse et de raideur calculées en Python.",
-          "<strong>Milieu périodique :</strong> transformée de Bloch pour se ramener à une cellule et à un problème aux valeurs propres. Cas 1D validé contre les relations de dispersion théoriques ; cas 2D avec la première zone de Brillouin hexagonale, qui évite le repliement.",
-          "<strong>Code :</strong> d'abord en Python, puis en MATLAB (juillet – août 2025) à partir du code de mon tuteur. Matrices creuses, rotation des bases locales vers une base globale à l'assemblage, structure de données unique pour passer de 10 arguments à un seul. Dépôt de 39 fonctions.",
-          "<strong>Suivi des modes :</strong> critère d'assurance modale (MAC) pour relier les modes d'un vecteur d'onde au suivant.",
-          "<strong>Résultat :</strong> un cœur dont les nœuds sont décalés selon une loi normale présente des <strong>bandes interdites</strong> (band gaps) à basse fréquence, absentes du cœur régulier comparé sur la même période (par repliement). Le cœur randomisé filtre mieux les vibrations.",
-          "<strong>Limites relevées :</strong> suivi de modes approximatif et quelques points décalés non expliqués sur les surfaces 2D ; approximation polynomiale valable en basse fréquence ; zone de Brillouin approchée par son rectangle englobant."
-        ],
-        tags: ["MATLAB", "Python", "Éléments finis", "Bloch-Floquet", "Zone de Brillouin", "MAC", "Matrices creuses"],
-        github: "https://github.com/Shashb91/Hexagonal-MEF",
-        statut: ""
-      },
-      {
-        titre: "FusEx — fusée expérimentale",
-        contexte: "Associatif | Marseille",
-        periode: "Septembre 2024 – mai 2026 (20 mois)",
-        resume: "Fusée expérimentale conçue pour le concours C'Space organisé par le CNES et Planète Sciences. Responsable du pôle micro-électronique.",
-        chiffres: [["20 mois", "de projet"], ["2025", "Prix Coup de Cœur"]],
-        points: [
-          "Modélisation (SolidWorks) et impression 3D des étages de la fusée.",
-          "Câblage et soudure des composants électroniques.",
-          "Organisation interne du projet et coordination entre les différents pôles.",
-          "<strong>Prix Coup de Cœur 2025</strong> du concours C'Space.",
-          "Vice-président de l'association Astrolab (2024 – 2026) : observations du ciel et vulgarisation en astrophysique et en aérospatial auprès de collégiens et de lycéens."
-        ],
-        tags: ["Arduino", "SolidWorks", "C", "KiCAD", "Python", "LaTeX"],
-        github: "",
-        statut: "Dépôt GitHub à venir"
-      }
-
-      /* Exemple à copier pour un nouveau projet :
-      ,{
-        titre: "Nom du projet",
-        contexte: "Type de projet | Lieu",
-        periode: "Mois année",
-        resume: "Une phrase qui résume le projet.",
-        chiffres: [["12", "ce que mesure le chiffre"]],
-        points: ["Premier point concret.", "Deuxième point concret."],
-        tags: ["Outil 1", "Outil 2"],
-        github: "",
-        statut: "En cours"
-      }
-      */
-    ];
-
-    const grille = document.getElementById("grille-projets");
-    PROJETS.forEach(p => {
-      const carte = document.createElement("article");
-      carte.className = "carte";
-      carte.innerHTML = `
-        <h3>${p.titre}</h3>
-        <p class="contexte">${p.contexte}${p.periode ? " | " + p.periode : ""}</p>
-        <p class="resume">${p.resume}</p>
-        ${p.chiffres && p.chiffres.length ? '<div class="chiffres-c">' + p.chiffres.map(c => "<div><b>" + c[0] + "</b><span>" + c[1] + "</span></div>").join("") + "</div>" : ""}
-        ${p.points.length ? "<ul>" + p.points.map(x => "<li>" + x + "</li>").join("") + "</ul>" : ""}
-        ${p.github ? `<a class="lien-github" href="${p.github}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Voir le code sur GitHub</a>` : ""}
-        ${p.statut ? `<span class="statut">${p.statut}</span>` : ""}
-        <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
-      `;
-      grille.appendChild(carte);
-    });
-  </script>
-
-  <!-- ================================================================
-       PARCOURS : les logos sont à ajouter toi-même dans un dossier "logos"
-       à côté de index.html (noms de fichiers : ecm.png, polimi.png, lma.png, corot.png).
-       Tant que le fichier n'existe pas, le nom de l'école s'affiche à la place.
-       ================================================================ -->
-
-  <section id="parcours">
+  <section>
     <h2>Formation</h2>
-
-    <div class="ligne">
-      <div class="logo"><img src="logos/polimi.png" alt="Politecnico di Milano" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Politecnico di Milano'}))"></div>
-      <div>
-        <h3>Politecnico di Milano</h3>
-        <p class="sous">Double diplôme, Master en Space Engineering | Milan</p>
-        <p class="date">Septembre 2026 – février 2028</p>
-        <ul>
-          <li><strong>Mécanique et guidage :</strong> mécanique orbitale, dynamique d'attitude des engins spatiaux, guidage et navigation, simulation des systèmes spatiaux</li>
-          <li><strong>Propulsion et structures :</strong> propulsion spatiale, structures spatiales, physique spatiale, conception de charges utiles</li>
-          <li><strong>Systèmes et signal :</strong> ingénierie et opérations des systèmes spatiaux, communications par satellite et systèmes de positionnement, électromagnétisme et traitement du signal pour applications spatiales embarquées, recherche opérationnelle (modélisation AMPL) | Logiciels : <strong>MATLAB, Simulink, AMPL</strong></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="ligne">
-      <div class="logo"><img src="logos/ecm.png" alt="Centrale Méditerranée" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Centrale Méditerranée'}))"></div>
-      <div>
-        <h3>Centrale Méditerranée (ECM)</h3>
-        <p class="sous">Formation d'ingénieur généraliste, spécialisation Mécanique-Physique-Optique | Marseille</p>
-        <p class="date">Septembre 2024 – mai 2026</p>
-        <ul>
-          <li><strong>1<sup>re</sup> année, mécanique et physique :</strong> mécanique des milieux continus (algèbre et analyse tensorielle, élasticité linéaire, mécanique des fluides, acoustique), physique statistique et physique quantique</li>
-          <li><strong>1<sup>re</sup> année, mathématiques, ondes et signal :</strong> analyse, analyse numérique, probabilités et statistiques ; ondes (optique de Fourier, polarisation), traitement du signal (fonctions de transfert, filtrage du bruit, TP sous MATLAB)</li>
-          <li><strong>1<sup>re</sup> année, informatique, chimie et gestion :</strong> programmation objet en Java, algorithmique, bases de données SQL ; chimie et génie des procédés ; économie, comptabilité et gestion de projet, projet innovation en groupe | Logiciels : <strong>Java, SQL, MATLAB</strong></li>
-          <li><strong>2<sup>e</sup> année :</strong> mécanique du vol et des structures, thermomécanique, programmation objet | Logiciels : <strong>Java, C++, Catia, COMSOL</strong></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="ligne">
-      <div class="logo"><img src="logos/corot.png" alt="Lycée Jean-Baptiste Corot" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Lycée Jean-Baptiste Corot'}))"></div>
-      <div>
-        <h3>Classe préparatoire, Lycée Jean-Baptiste Corot</h3>
-        <p class="sous">Préparation aux concours des grandes écoles, MPSI/MP | Savigny-sur-Orge</p>
-        <p class="date">Septembre 2022 – juillet 2024</p>
-      </div>
-    </div>
+    <ol class="frise">
+      <li class="etape">
+        <p class="quand">Sept. 2026 – févr. 2028</p>
+        <div>
+          <h3><a href="formation.html#polimi">Politecnico di Milano</a></h3>
+          <p class="sous">Double diplôme, Master en Space Engineering.</p>
+        </div>
+      </li>
+      <li class="etape">
+        <p class="quand">Sept. 2024 – mai 2026</p>
+        <div>
+          <h3><a href="formation.html#ecm">Centrale Méditerranée</a></h3>
+          <p class="sous">Ingénieur généraliste, Mécanique-Physique-Optique.</p>
+        </div>
+      </li>
+      <li class="etape">
+        <p class="quand">Sept. 2022 – juil. 2024</p>
+        <div>
+          <h3><a href="formation.html#corot">Classe préparatoire, Lycée Corot</a></h3>
+          <p class="sous">MPSI / MP.</p>
+        </div>
+      </li>
+    </ol>
   </section>
 
-  <!-- ================================================================
-       EXPÉRIENCES : le logo du LMA est à ajouter dans logos/lma.png.
-       ================================================================ -->
-  <section id="experiences">
+  <section>
+    <h2>Projets</h2>
+    <ol class="frise">
+      <li class="etape">
+        <p class="quand">Nov. 2026 – en cours</p>
+        <div>
+          <h3><a href="projets.html#sirona">Sirona, Lunar Landing Site Navigator</a></h3>
+          <p class="sous">NASA Space Apps Challenge 2026. Application web d'une Lune 3D pour comparer des sites d'alunissage.</p>
+        </div>
+      </li>
+      <li class="etape">
+        <p class="quand">30 – 31 janv. 2026</p>
+        <div>
+          <h3><a href="projets.html#actinspace">Hackathon ActInSpace</a></h3>
+          <p class="sous">2e place, 24 h pour concevoir une solution spatiale.</p>
+        </div>
+      </li>
+      <li class="etape">
+        <p class="quand">Sept. 2024 – mai 2026</p>
+        <div>
+          <h3><a href="projets.html#fusex">FusEx, fusée expérimentale</a></h3>
+          <p class="sous">Concours C'Space, Prix Coup de Cœur 2025. Responsable micro-électronique puis chef de projet.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section>
     <h2>Expériences</h2>
-
-    <div class="ligne">
-      <div class="logo"><img src="logos/lma.png" alt="Laboratoire de Mécanique et d'Acoustique" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'LMA'}))"></div>
-      <div>
-        <h3>Stage assistant ingénieur, Laboratoire de Mécanique et d'Acoustique (LMA)</h3>
-        <p class="sous">Stagiaire | Marseille</p>
-        <p class="date">Juin – juillet 2026</p>
-      </div>
-    </div>
-
-    <div class="ligne">
-      <div class="logo"><img src="logos/lma.png" alt="Laboratoire de Mécanique et d'Acoustique" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'LMA'}))"></div>
-      <div>
-        <h3>Alternance recherche, Laboratoire de Mécanique et d'Acoustique (LMA)</h3>
-        <p class="sous">Alternant | Marseille</p>
-        <p class="date">Décembre 2024 – décembre 2025</p>
-      </div>
-    </div>
-
-    <div class="ligne">
-      <div class="logo"><img src="logos/ksi.png" alt="KSI Centrale Marseille" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'KSI'}))"></div>
-      <div>
-        <h3>Intervenant junior, KSI Centrale Marseille (junior-entreprise)</h3>
-        <p class="sous">Deux missions industrielles : arrosage automatique connecté et audit de code embarqué (voir <a href="#projets">Projets</a>) | Marseille</p>
-        <p class="date">Septembre 2025 – en cours</p>
-      </div>
-    </div>
+    <ol class="frise">
+      <li class="etape">
+        <p class="quand">Juin – juil. 2026</p>
+        <div>
+          <h3><a href="experiences.html#lma-stage">Stage assistant ingénieur, LMA</a></h3>
+          <p class="sous">Propagation d'ondes dans un milieu modulé.</p>
+        </div>
+      </li>
+      <li class="etape">
+        <p class="quand">Sept. 2025 – en cours</p>
+        <div>
+          <h3><a href="experiences.html#ksi">KSI Centrale Marseille</a></h3>
+          <p class="sous">Audit de code embarqué et arrosage automatique connecté.</p>
+        </div>
+      </li>
+      <li class="etape">
+        <p class="quand">Déc. 2024 – déc. 2025</p>
+        <div>
+          <h3><a href="experiences.html#lma-alternance">Alternance recherche, LMA</a></h3>
+          <p class="sous">Éléments finis sur panneaux en nid d'abeille.</p>
+        </div>
+      </li>
+    </ol>
   </section>
 
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>
-      <a href="mailto:shashankan.bala@icloud.com">shashankan.bala@icloud.com</a><span class="sep">|</span>
-      <a href="tel:33769502594">+33 7 69 50 25 94</a><span class="sep">|</span>
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><a href="https://www.linkedin.com/in/shashankan-balassoupramaniane-46553b30b/">shashankanb</a><span class="sep">|</span>
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><a href="https://github.com/Shashb91">Shashb</a>
-    </p>
+  <section class="acces">
+    <h2>Pour aller plus loin</h2>
+    <div class="acces-grille">
+      <a class="acces-bloc" href="projets.html"><b>Projets</b><span>Projets détaillés : objectifs, méthodes, résultats, outils.</span></a>
+      <a class="acces-bloc" href="formation.html"><b>Formation</b><span>Contenu des cours à PoliMi, à Centrale Méditerranée et en classe préparatoire.</span></a>
+      <a class="acces-bloc" href="experiences.html"><b>Expériences</b><span>LMA, KSI Centrale Marseille et engagement associatif.</span></a>
+      <a class="acces-bloc" href="contact.html"><b>Contact</b><span>E-mail, téléphone, LinkedIn et GitHub.</span></a>
+    </div>
   </section>
 
 </main>
