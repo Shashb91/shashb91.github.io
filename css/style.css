@@ -1,12 +1,15 @@
 /* Palette et typographie du CV : bleu #0C11AE, titres Source Serif 4, texte Inter.
    Aucune flèche, aucun italique, aucun coin arrondi. */
 :root {
-  --bleu: #0C11AE;
-  --regle: #050583;
-  --texte: #1d1d2b;
-  --gris: #5b5e6e;
-  --fond: #ffffff;
-  --fond-doux: #f4f5fb;
+  --bleu: #8f95ff;
+  --regle: #5b62e0;
+  --nav: #0C11AE;
+  --texte: #e7e9f4;
+  --gris: #9ca2b8;
+  --fond: #0d0f17;
+  --fond-doux: #171a27;
+  --bord: #2a2f47;
+  color-scheme: dark;
   --police-titre: "Source Serif 4", Georgia, "Times New Roman", serif;
 }
 * { box-sizing: border-box; }
@@ -32,7 +35,7 @@ em, i, cite, address { font-style: normal; }
 .bandeau a:hover { text-decoration: none; }
 
 /* Menu */
-nav.menu { background: var(--bleu); position: sticky; top: 0; z-index: 10; }
+nav.menu { background: var(--nav); position: sticky; top: 0; z-index: 10; }
 nav.menu .conteneur { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; padding: 0 24px; }
 nav.menu a { color: #fff; font-size: .95rem; padding: 12px 14px; border-bottom: 3px solid transparent; }
 nav.menu a:hover { text-decoration: none; border-bottom-color: rgba(255,255,255,.55); }
@@ -41,32 +44,32 @@ nav.menu a.actif { border-bottom-color: #fff; font-weight: 600; }
 /* Titres */
 section { padding: 48px 0 16px; }
 section h2 { font-family: var(--police-titre); color: var(--bleu); font-size: 1.5rem; margin: 0 0 22px; padding-bottom: 6px; border-bottom: 2px solid var(--regle); }
-.titre-page { font-family: var(--police-titre); color: var(--bleu); font-size: 2rem; margin: 0 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--regle); }
+.titre-page { font-family: var(--police-titre); color: var(--bleu); font-size: 2rem; margin: 0 0 32px; padding-bottom: 8px; border-bottom: 2px solid var(--regle); }
 .intro-haut { margin: 32px 0 0; }
 .intro { color: var(--gris); margin: 0 0 30px; }
-.titre-page + .intro { margin-top: 14px; }
+.titre-page + .intro { margin-top: -16px; }
 
 /* Accueil : frise chronologique */
 .frise { list-style: none; margin: 0; padding: 0; }
-.etape { display: grid; grid-template-columns: 200px 1fr; gap: 20px; padding: 14px 0; border-bottom: 1px solid #e6e8f3; }
+.etape { display: grid; grid-template-columns: 200px 1fr; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--bord); }
 .etape:last-child { border-bottom: none; }
 .etape .quand { margin: 2px 0 0; color: var(--bleu); font-weight: bold; font-size: .9rem; }
 .etape h3 { margin: 0; font-size: 1.05rem; }
 .etape .sous { margin: 2px 0 6px; color: var(--gris); font-size: .92rem; }
-.type { display: inline-block; font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; padding: 1px 8px; border: 1px solid #d5d9ef; color: var(--regle); background: var(--fond-doux); }
+.type { color: #b9bdff; display: inline-block; font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; padding: 1px 8px; border: 1px solid #343a62; color: var(--regle); background: var(--fond-doux); }
 .type-formation { border-left: 3px solid var(--bleu); }
 .type-expérience { border-left: 3px solid var(--regle); }
-.type-projet { border-left: 3px solid #8e92d8; }
+.type-projet { border-left: 3px solid #6c73d1; }
 
 .acces-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.acces-bloc { display: block; border: 1px solid #dfe2f2; border-top: 4px solid var(--bleu); padding: 16px 20px; color: var(--texte); }
+.acces-bloc { display: block; border: 1px solid var(--bord); border-top: 4px solid var(--bleu); padding: 16px 20px; color: var(--texte); }
 .acces-bloc:hover { text-decoration: none; background: var(--fond-doux); }
 .acces-bloc b { display: block; font-family: var(--police-titre); color: var(--bleu); font-size: 1.1rem; margin-bottom: 4px; }
 .acces-bloc span { font-size: .92rem; color: var(--gris); }
 
 /* Page projets : un projet par ligne */
 .liste { display: flex; flex-direction: column; gap: 44px; margin-top: 8px; }
-.carte { border: 1px solid #dfe2f2; border-top: 4px solid var(--bleu); padding: 30px 36px 28px; background: var(--fond); scroll-margin-top: 70px; }
+.carte { border: 1px solid var(--bord); border-top: 4px solid var(--bleu); padding: 30px 36px 28px; background: var(--fond); scroll-margin-top: 70px; }
 .logo-projet { float: right; width: 96px; height: 96px; object-fit: contain; margin: 0 0 12px 20px; }
 .carte h3 { margin: 0 0 6px; color: var(--texte); font-size: 1.35rem; font-family: var(--police-titre); }
 .carte .contexte { color: var(--gris); font-size: .92rem; margin: 0 0 16px; }
@@ -75,7 +78,7 @@ section h2 { font-family: var(--police-titre); color: var(--bleu); font-size: 1.
 .carte li { margin-bottom: 9px; }
 .carte::after { content: ""; display: block; clear: both; }
 .carte .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.tag { background: var(--fond-doux); color: var(--regle); border: 1px solid #d5d9ef; padding: 2px 10px; font-size: .8rem; }
+.tag { background: var(--fond-doux); color: #b9bdff; border: 1px solid #343a62; padding: 2px 10px; font-size: .8rem; }
 .carte .statut { display: block; color: var(--gris); font-size: .88rem; margin: 0 0 12px; }
 .carte .lien-github { display: inline-block; font-size: .92rem; margin: 0 0 14px; font-weight: bold; }
 .carte .lien-github .ico { color: var(--bleu); }
@@ -86,9 +89,9 @@ section h2 { font-family: var(--police-titre); color: var(--bleu); font-size: 1.
 .chiffres-c span { display: block; font-size: .78rem; color: var(--gris); line-height: 1.25; }
 
 /* Pages formation et expériences */
-.bloc { display: grid; grid-template-columns: 130px 1fr; gap: 26px; padding: 26px 0; border-bottom: 1px solid #e6e8f3; scroll-margin-top: 60px; }
+.bloc { display: grid; grid-template-columns: 130px 1fr; gap: 26px; padding: 26px 0; border-bottom: 1px solid var(--bord); scroll-margin-top: 60px; }
 .bloc:last-child { border-bottom: none; }
-.logo { width: 130px; height: 80px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px solid #e6e8f3; padding: 6px; }
+.logo { width: 130px; height: 80px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px solid var(--bord); padding: 6px; }
 .logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .logo span { font-size: .78rem; color: var(--gris); text-align: center; }
 .bloc h2 { font-family: var(--police-titre); color: var(--texte); font-size: 1.2rem; margin: 0; padding: 0; border: none; }
@@ -100,11 +103,14 @@ section h2 { font-family: var(--police-titre); color: var(--bleu); font-size: 1.
 
 /* Contact */
 .contact-liste { list-style: none; margin: 0; padding: 0; }
-.contact-liste li { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid #e6e8f3; align-items: center; }
+.contact-liste li { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--bord); align-items: center; }
 .contact-liste li:last-child { border-bottom: none; }
+.bouton-cv { display: inline-block; margin-top: 18px; padding: 9px 20px; border: 1px solid var(--bleu); color: var(--bleu); font-weight: 600; font-size: .95rem; }
+.bouton-cv:hover { background: var(--bleu); color: var(--fond); text-decoration: none; }
+.profil p { max-width: 82ch; margin: 0 0 14px; }
 .contact-liste b { color: var(--gris); font-size: .9rem; font-weight: 600; }
 
-footer { text-align: center; color: var(--gris); font-size: .85rem; padding: 40px 0 30px; border-top: 1px solid #e6e8f3; margin-top: 60px; }
+footer { text-align: center; color: var(--gris); font-size: .85rem; padding: 40px 0 30px; border-top: 1px solid var(--bord); margin-top: 60px; }
 
 @media (max-width: 760px) {
   .acces-grille { grid-template-columns: 1fr; }
