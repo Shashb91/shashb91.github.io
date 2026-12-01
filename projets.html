@@ -32,6 +32,7 @@
     const PROJETS = [
       {
         id: "sirona",
+        logo: "logos/nasa.png",
         titre: "Sirona — Lunar Landing Site Navigator",
         contexte: "NASA Space Apps Challenge 2026 | Milan | équipe de 4",
         periode: "Novembre 2026, poursuivi depuis",
@@ -52,6 +53,7 @@
       },
       {
         id: "audit-code-embarque",
+        logo: "logos/ksi.png",
         titre: "Audit d'un code embarqué",
         contexte: "Mission KSI Centrale Marseille | deux études consécutives",
         periode: "Juin – décembre 2026",
@@ -72,6 +74,7 @@
       },
       {
         id: "propagation-ondes",
+        logo: "logos/lma.png",
         titre: "Propagation d'ondes dans un milieu modulé",
         contexte: "Stage assistant ingénieur | LMA, Marseille",
         periode: "Juin – juillet 2026",
@@ -89,21 +92,30 @@
       },
       {
         id: "actinspace",
+        logo: "logos/esa.png",
         titre: "Hackathon ActInSpace",
-        contexte: "Concours | Toulon",
+        contexte: "Concours | Toulon | équipe EOS",
         periode: "30 – 31 janvier 2026",
-        resume: "Conception en 24 h d'une solution à un problème du spatial : « miniaturization and plug & play architectures for adaptive space infrastructures ».",
-        chiffres: [["2e", "place"], ["24 h", "pour concevoir la solution"]],
+        resume: "Conception en 24 h d'une solution à un problème du spatial : « miniaturization and plug &amp; play architectures for adaptive space infrastructures ». Notre réponse, Aether : une plateforme de satellite où des clients (start-ups, petites entreprises, universités) font installer en orbite un simple module, sans développer ni lancer un satellite entier.",
+        chiffres: [["2e", "place"], ["24 h", "pour concevoir la solution"], ["< 15 kg", "taille des petits satellites visés"]],
         points: [
           "Hackathon organisé par le <strong>CNES</strong>, <strong>Thales Alenia Space</strong>, <strong>Airbus Defence &amp; Space</strong> et l'<strong>ESA</strong>.",
-          "Conception de la solution sous SolidWorks."
+          "<strong>Problème :</strong> développer et lancer un satellite entier coûte cher, demande du temps et de longues démarches administratives, pour une durée de vie réduite.",
+          "<strong>Marché :</strong> analyse SWOT du SpaceBus d'Airbus Defence &amp; Space (fiabilité, mais coûts et dimensions de plateforme trop élevés pour de petites missions) et marché en croissance des CubeSats et MicroSats (observation de la Terre, météo spatiale, essais de nouvelles technologies).",
+          "<strong>Plateforme Aether :</strong> emplacements réservés pour des modules plug-and-play, solution modulable et reconfigurable en orbite sans intervention humaine. Un bras robotisé autonome saisit et déplace les charges utiles.",
+          "<strong>Connexion des modules :</strong> quatre prises aimantées, inspirées de la technologie MagSafe, assurent la masse, le transfert d'énergie et le transfert d'informations.",
+          "<strong>Thermique et stabilité :</strong> évacuation de la chaleur des modules regroupés par caloduc (Heat Rejection System) ; système asservi entre les moteurs de poussée et un gyroscope qui mesure l'attitude pour stabiliser l'ensemble.",
+          "<strong>Le livreur :</strong> véhicule propulsé, capable de changer d'orbite, qui transporte un essaim de modules vers différentes plateformes. Un lancement de livreur remplace plusieurs lancements individuels, d'où une économie d'échelle (illustré sous Kerbal Space Program).",
+          "<strong>Modèle économique :</strong> business model canvas pour des universités et start-ups ; Thales envisagé pour la production et Maïa pour les lancements ; rentabilité atteinte après plusieurs lancements de livreur.",
+          "<strong>Conception :</strong> assemblage de la plateforme sous SolidWorks."
         ],
-        tags: ["SolidWorks", "Conception"],
+        tags: ["SolidWorks", "Conception", "Système spatial", "SWOT", "Business model canvas"],
         github: "",
         statut: ""
       },
       {
         id: "arrosage",
+        logo: "logos/ksi.png",
         titre: "Arrosage automatique en terre agricole",
         contexte: "Mission KSI Centrale Marseille | binôme",
         periode: "",
@@ -124,6 +136,7 @@
       },
       {
         id: "courbes-dispersion",
+        logo: "logos/lma.png",
         titre: "Courbes de dispersion d'un milieu hexagonal",
         contexte: "Alternance recherche | LMA, Marseille",
         periode: "Décembre 2024 – décembre 2025",
@@ -184,7 +197,7 @@
       carte.className = "carte";
       carte.id = p.id;
       carte.innerHTML = `
-        ${p.logo ? `<img class="logo-projet" src="${p.logo}" alt="">` : ""}
+        ${p.logo ? `<img class="logo-projet${p.logo.includes('lma') ? ' sur-blanc' : ''}" src="${p.logo}" alt="">` : ""}
         <h3>${p.titre}</h3>
         <p class="contexte">${p.contexte}${p.periode ? " | " + p.periode : ""}</p>
         <p class="resume">${p.resume}</p>
