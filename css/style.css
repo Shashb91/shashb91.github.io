@@ -71,6 +71,7 @@ section h2 { font-family: var(--police-titre); color: var(--bleu); font-size: 1.
 .liste { display: flex; flex-direction: column; gap: 44px; margin-top: 8px; }
 .carte { border: 1px solid var(--bord); border-top: 4px solid var(--bleu); padding: 30px 36px 28px; background: var(--fond); scroll-margin-top: 70px; }
 .logo-projet { float: right; width: 96px; height: 96px; object-fit: contain; margin: 0 0 12px 20px; }
+.logo-projet.sur-blanc { width: 124px; height: 76px; background: #fff; padding: 8px; }
 .carte h3 { margin: 0 0 6px; color: var(--texte); font-size: 1.35rem; font-family: var(--police-titre); }
 .carte .contexte { color: var(--gris); font-size: .92rem; margin: 0 0 16px; }
 .carte .resume { margin: 0 0 20px; font-size: 1rem; max-width: 80ch; }
