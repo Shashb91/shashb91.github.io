@@ -52,6 +52,49 @@
         statut: ""
       },
       {
+        id: "cubesat-attitude",
+        logo: "logos/polimi.png",
+        titre: "Simulation d'attitude d'un CubeSat 6U",
+        contexte: "Projet du cours Spacecraft Attitude Dynamics | Politecnico di Milano | en groupe",
+        periode: "Novembre 2026 – en cours",
+        resume: "Simulation sous Simulink de la boucle d'attitude d'un CubeSat 6U : freiner sa rotation après le largage, l'orienter vers l'attitude visée, puis tenir un pointage trois axes. L'environnement, la dynamique, les capteurs et la détermination d'attitude sont modélisés ; les actionneurs et la commande restent à faire.",
+        chiffres: [["550 km", "orbite héliosynchrone"], ["4", "couples perturbateurs modélisés"], ["2", "capteurs simulés"], ["0,1 s", "pas de simulation"]],
+        points: [
+          "<strong>Mission :</strong> surveillance du niveau de la mer ou des régions polaires, sur une plateforme NanoAvionics M6P. Orbite aube-crépuscule de 95,6 min, sans éclipse autour de l'équinoxe de mars.",
+          "<strong>Dynamique :</strong> équations d'Euler et attitude décrite par une matrice des cosinus directeurs (DCM), sans singularité mais à réorthogonaliser au fil de l'intégration.",
+          "<strong>Perturbations :</strong> gradient de gravité, dipôle magnétique résiduel, pression de radiation solaire et traînée, ces deux dernières sommées sur 10 surfaces. Le couple magnétique domine : environ 40 à 90 fois le gradient de gravité selon les hypothèses.",
+          "<strong>Capteurs :</strong> magnétomètre et capteur solaire, avec retard, défaut d'alignement, biais, bruit et champ de vision. Le capteur solaire a été ajouté car une seule direction mesurée ne suffit pas à fixer une attitude trois axes.",
+          "<strong>Détermination d'attitude :</strong> problème de Wahba résolu par SVD chaque seconde. Les mesures sont rejetées si le Soleil sort du champ de vision ou s'il est à moins de 10° de la direction du champ magnétique ; l'attitude est alors propagée par le modèle dynamique.",
+          "<strong>Architecture :</strong> bibliothèque Simulink de blocs masqués, réutilisés par liens dans le modèle de simulation ; paramètres et tracés pilotés par un script MATLAB.",
+          "<strong>Limites relevées :</strong> sans gyroscope, la vitesse angulaire est déduite de deux attitudes espacées de 10 s. Elle est sous-estimée de 4,5 % à 3°/s et de 44 % à 10°/s : la méthode convient au pointage, pas au freinage de la rotation initiale.",
+          "<strong>Suite :</strong> trois bobines magnétiques et une roue d'inertie avec leurs saturations, lois de commande, puis comparaison statistique avec et sans commande."
+        ],
+        tags: ["MATLAB", "Simulink", "Dynamique d'attitude", "DCM", "Wahba / SVD", "CubeSat", "Git", "LaTeX"],
+        github: "",
+        statut: "En cours (décembre 2026)"
+      },
+      {
+        id: "transfert-mercure",
+        logo: "logos/polimi.png",
+        titre: "Mission interplanétaire vers Mercure",
+        contexte: "Projet du cours Orbital Mechanics | Politecnico di Milano | en groupe",
+        periode: "Novembre 2026 – en cours",
+        resume: "Recherche sous MATLAB du transfert le moins coûteux entre l'astéroïde 21116 et Mercure, avec une assistance gravitationnelle motorisée à Mars, pour un départ après 2030 et une arrivée avant 2060. Une seconde partie, à venir, étudiera l'évolution d'une orbite autour de Mercure sous l'effet des perturbations.",
+        chiffres: [["3", "dates à optimiser"], ["2", "arcs héliocentriques"], ["73 253", "problèmes de Lambert sur les grilles"], ["1 469 j", "période synodique astéroïde-Mars"]],
+        points: [
+          "<strong>Modèle :</strong> méthode des coniques raccordées et manœuvres impulsionnelles, soit deux arcs héliocentriques reliés par une hyperbole à Mars. Le coût total dépend des dates de départ, de survol et d'arrivée.",
+          "<strong>Fenêtres de tir :</strong> la géométrie astéroïde-Mars se répète à peu près tous les 4 ans. Le balayage des départs est donc limité à deux périodes synodiques au lieu de 30 ans.",
+          "<strong>Cartes de coût (porkchop plots) :</strong> pour chaque couple date de départ et temps de vol, le problème de Lambert donne l'arc, puis l'écart de vitesse avec l'astre à chaque extrémité.",
+          "<strong>Code :</strong> fonctions MATLAB pour les éphémérides, la conversion vectorisée des éléments képlériens en position et vitesse, les cartes de coût et le tracé 3D des orbites. Éphémérides de base et solveur de Lambert fournis par le cours ; les points sans convergence sont exclus des cartes.",
+          "<strong>Premiers résultats (provisoires) :</strong> sur les grilles testées, l'arrivée à Mercure coûte au moins 11 km/s environ. À Mars, les arrivées les moins rapides ont une vitesse à l'infini de 2,6 km/s, alors que tout départ vers Mercure en demande au moins 7,6 km/s : les deux arcs ne peuvent pas être optimisés séparément.",
+          "<strong>Limites relevées :</strong> les éphémérides des planètes et de l'astéroïde n'utilisent pas le même écliptique de référence, soit un écart d'environ 0,5°, acceptable pour une étude préliminaire.",
+          "<strong>Suite :</strong> survol motorisé de Mars, recherche combinée sur les trois dates puis optimisation locale, cas d'un survol raté ; ensuite, orbite autour de Mercure perturbée par J2 et par l'attraction du Soleil."
+        ],
+        tags: ["MATLAB", "Mécanique orbitale", "Problème de Lambert", "Coniques raccordées", "Assistance gravitationnelle", "Porkchop plot"],
+        github: "",
+        statut: "En cours (décembre 2026)"
+      },
+      {
         id: "audit-code-embarque",
         logo: "logos/ksi.png",
         titre: "Audit d'un code embarqué",
